@@ -15,7 +15,16 @@ def list_diff(values):
     Returns:
         a list of the same length. Empty input returns an empty list.
     """
-    raise NotImplementedError("list_diff not implemented.")
+
+    new_list = []
+
+    for i in range(len(values)):
+        if i == 0:
+            new_list.append(None)
+        else:
+            new_list.append(values[i] - values[i -1])
+
+    return new_list
 
 
 if __name__ == '__main__':
