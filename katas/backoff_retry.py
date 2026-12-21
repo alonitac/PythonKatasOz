@@ -24,7 +24,16 @@ def retry_with_backoff(operation, retries, base_delay):
     Raises:
         Exception: re-raises the last exception if all retries are exhausted
     """
-    raise NotImplementedError("retry_with_backoff not implemented.")
+
+    for i in range(0, retries + 1):
+
+        try:
+            return operation()
+                    
+        except Exception:
+            if i == retries:
+                raise 
+            time.sleep(base_delay * 2 ** i)
 
 
 if __name__ == '__main__':
