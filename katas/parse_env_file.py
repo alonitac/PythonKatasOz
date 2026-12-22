@@ -20,7 +20,29 @@ def parse_env_file(text):
     Returns:
         dict mapping each key to its value
     """
-    raise NotImplementedError("parse_env_file not implemented.")
+
+    res = {}
+
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith("#"):
+            continue
+        if "=" not in line:
+            continue
+
+        parts = line.split("=", 1)
+        key = parts[0].strip()
+        value = parts[1].strip()
+
+        if key.startswith("export "):
+            key = key.removeprefix("export ").strip()
+
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+
+        res[key] = value
+
+    return res
 
 
 if __name__ == '__main__':
