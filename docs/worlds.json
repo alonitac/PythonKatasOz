@@ -6,6 +6,18 @@
       "name": "Hello Island",
       "theme": "beach",
       "katas": ["hello_world", "word_count", "list_diff", "is_unique_str", "longest_common_prefix"]
+    },
+    {
+      "id": "w2",
+      "name": "Jungle Camp",
+      "theme": "jungle",
+      "katas": ["percentile", "compare_versions", "parse_env_file", "count_extensions"]
+    },
+    {
+      "id": "w3",
+      "name": "Backend Castle",
+      "theme": "castle",
+      "katas": ["backoff_retry", "circular_buffer", "round_robin_load_balancer", "rate_limiter_fixed_window"]
     }
   ]
 }
