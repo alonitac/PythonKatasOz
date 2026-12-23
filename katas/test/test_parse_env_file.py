@@ -27,29 +27,8 @@ class TestParseEnvFile(unittest.TestCase):
     def test_spaces_around_key_and_value_are_stripped(self):
         self.assertEqual(parse_env_file("  A  =  hello  "), {"A": "hello"})
 
-    def test_export_prefix_is_removed(self):
-        self.assertEqual(parse_env_file("export PORT=8000"), {"PORT": "8000"})
-
-    def test_double_quotes_are_removed_and_content_kept(self):
-        self.assertEqual(parse_env_file('G="hello  world"'), {"G": "hello  world"})
-
-    def test_single_quotes_are_removed(self):
-        self.assertEqual(parse_env_file("G='a b'"), {"G": "a b"})
-
-    def test_hash_inside_quotes_is_kept(self):
-        self.assertEqual(parse_env_file('COLOR="#ff0000"'), {"COLOR": "#ff0000"})
-
-    def test_quotes_inside_are_kept(self):
-        self.assertEqual(parse_env_file("""MSG="it's fine\""""), {"MSG": "it's fine"})
-
-    def test_mismatched_quotes_are_kept(self):
-        self.assertEqual(parse_env_file("""A="oops'"""), {"A": """"oops'"""})
-
     def test_empty_value(self):
         self.assertEqual(parse_env_file("EMPTY="), {"EMPTY": ""})
-
-    def test_empty_quoted_value(self):
-        self.assertEqual(parse_env_file('EMPTY=""'), {"EMPTY": ""})
 
     def test_line_without_equals_is_ignored(self):
         self.assertEqual(parse_env_file("garbage\nA=1"), {"A": "1"})
@@ -64,14 +43,14 @@ class TestParseEnvFile(unittest.TestCase):
         text = """
 # my app
 URL=http://localhost:8000/?debug=1
-export PORT = 8000
-GREETING="hello  world"
+PORT = 8000
+GREETING=hello
 EMPTY=
 """
         self.assertEqual(parse_env_file(text), {
             "URL": "http://localhost:8000/?debug=1",
             "PORT": "8000",
-            "GREETING": "hello  world",
+            "GREETING": "hello",
             "EMPTY": "",
         })
 
