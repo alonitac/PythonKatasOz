@@ -16,7 +16,29 @@ def compare_versions(a, b):
     Returns:
         -1 if a is older than b, 1 if a is newer than b, 0 if they are the same version
     """
-    raise NotImplementedError("compare_versions not implemented.")
+
+    ver_a = list(map(int, a.split(".")))
+    ver_b = list(map(int, b.split(".")))
+
+    size_ver_a = len(ver_a)
+    size_ver_b = len(ver_b)
+
+    if size_ver_a > size_ver_b:
+        size = size_ver_a
+        for i in range(size_ver_a - size_ver_b):
+            ver_b.append(0)
+    else:
+        size = size_ver_b
+        for i in range(size_ver_b - size_ver_a):
+            ver_a.append(0)
+
+    for i in range(size):
+        if ver_a[i] > ver_b[i]:
+            return 1
+        elif ver_a[i] < ver_b[i]:
+            return -1
+
+    return 0 
 
 
 if __name__ == '__main__':

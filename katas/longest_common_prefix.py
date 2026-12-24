@@ -18,7 +18,14 @@ def longest_common_prefix(left, right):
     Example:
         longest_common_prefix("interspecies", "interstellar") -> "inters"
     """
-    raise NotImplementedError("longest_common_prefix not implemented.")
+
+    length = min(len(left), len(right))
+
+    for i in range(length):
+        if left[i] != right[i]:
+            return left[:i]
+
+    return left[:length]
 
 
 if __name__ == '__main__':
