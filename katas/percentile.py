@@ -1,5 +1,6 @@
 """Find the value that 95% of the measurements stay under."""
 import math  # handy for rounding up
+from math import ceil
 
 
 def percentile(values, p):
@@ -26,7 +27,13 @@ def percentile(values, p):
     Raises:
         ValueError: if values is empty, or p is not in the range 0 < p <= 100
     """
-    raise NotImplementedError("percentile not implemented.")
+   
+    if not values or (p < 0 or 100 < p):
+        raise ValueError("values must be non-empty and 0 < p <= 100")
+
+    sorted_values = sorted(values)
+    rank = math.ceil(p  * len(sorted_values) / 100)
+    return sorted_values[rank-1]
 
 
 if __name__ == '__main__':
