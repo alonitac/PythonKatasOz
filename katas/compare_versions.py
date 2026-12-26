@@ -16,7 +16,26 @@ def compare_versions(a, b):
     Returns:
         -1 if a is older than b, 1 if a is newer than b, 0 if they are the same version
     """
-    raise NotImplementedError("compare_versions not implemented.")
+
+    splited_a = [int(i) for i in a.split(".")]
+    splited_b = [int(i) for i in b.split(".")]
+    
+
+    min_length = min(len(splited_a), len(splited_b))
+
+    for i in range(min_length):
+
+        if splited_a[i] > splited_b[i]:
+            return 1
+        if splited_a[i] < splited_b[i]:
+            return -1
+        
+    if any(splited_a[min_length:]):
+        return 1
+    elif any(splited_b[min_length:]):
+        return -1
+
+    return 0
 
 
 if __name__ == '__main__':
