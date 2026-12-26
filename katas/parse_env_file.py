@@ -20,7 +20,23 @@ def parse_env_file(text):
     Returns:
         dict mapping each key to its value
     """
-    raise NotImplementedError("parse_env_file not implemented.")
+    #raise NotImplementedError("parse_env_file not implemented.")
+
+
+    file_lines = text.splitlines()
+    parsed_env = {}
+    for line in file_lines:
+        if not line.strip() or line[0] == '#' or '=' not in line :
+            continue
+        line = line.strip()    
+
+        duo = line.split("=",1)
+        parsed_env[duo[0].strip()] = duo[1].strip()
+    return parsed_env    
+
+
+
+
 
 
 if __name__ == '__main__':

@@ -75,30 +75,3 @@ if __name__ == '__main__':
     print(compare_versions("2.0", "2.0.0"))      # 0
     print(compare_versions("0.9.1", "0.9"))      # 1
     print(compare_versions("10.2.1.5.3", "10"))  # 1
-
-    # --- edge cases ---
-    # Missing parts count as 0 (equal versions of different length)
-    print(compare_versions("1.0", "1.0.0"))          # 0
-    print(compare_versions("1", "1.0.0.0"))          # 0
-    print(compare_versions("0", "0.0.0"))            # 0
-    # Different length, but the extra part is not zero
-    print(compare_versions("1.0.1", "1"))            # 1
-    print(compare_versions("1", "1.0.1"))            # -1
-    print(compare_versions("1.0.0.0.0.1", "1"))      # 1
-    print(compare_versions("0.0.1", "0"))            # 1
-    # Numbers, not text (10 > 9)
-    print(compare_versions("1.9", "1.10"))           # -1
-    print(compare_versions("1.10", "1.9"))           # 1
-    print(compare_versions("10", "9"))               # 1
-    print(compare_versions("9", "10"))               # -1
-    print(compare_versions("1.2", "1.10.0"))         # -1
-    # Leading zeros are ignored
-    print(compare_versions("1.01", "1.1"))           # 0
-    print(compare_versions("1.001.0", "1.1"))        # 0
-    print(compare_versions("00.1", "0.1"))           # 0
-    print(compare_versions("1.02", "1.1"))           # 1
-    # Identical versions
-    print(compare_versions("1.2.3", "1.2.3"))        # 0
-    # An earlier part decides, even if later parts are bigger
-    print(compare_versions("2.0", "1.99.99"))        # 1
-    print(compare_versions("1.99.99", "2.0"))        # -1
