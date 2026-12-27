@@ -26,7 +26,9 @@ def percentile(values, p):
     Raises:
         ValueError: if values is empty, or p is not in the range 0 < p <= 100
     """
-    raise NotImplementedError("percentile not implemented.")
+    if not values or not 0 < p <= 100:
+        raise ValueError
+    return sorted(values)[math.ceil(p / 100 * len(values)) - 1]
 
 
 if __name__ == '__main__':
