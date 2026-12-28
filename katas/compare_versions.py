@@ -16,8 +16,23 @@ def compare_versions(a, b):
     Returns:
         -1 if a is older than b, 1 if a is newer than b, 0 if they are the same version
     """
-    raise NotImplementedError("compare_versions not implemented.")
-
+    alist = a.split(".")
+    if len(alist) < 3:
+        if len(alist) < 2:
+            alist.append("0")
+        alist.append("0")
+    blist = b.split(".")
+    if len(blist) < 3:
+        if len(blist) < 2:
+            blist.append("0")
+        blist.append("0")
+    
+    for i in range(3):
+        if int(alist[i]) > int(blist[i]):
+            return 1
+        elif int(alist[i]) < int(blist[i]):
+            return -1
+    return 0
 
 if __name__ == '__main__':
     print(compare_versions("1.2.0", "1.10.0"))   # -1

@@ -1,4 +1,5 @@
 """Retry a flaky operation with exponential backoff."""
+
 import time
 
 
@@ -24,10 +25,17 @@ def retry_with_backoff(operation, retries, base_delay):
     Raises:
         Exception: re-raises the last exception if all retries are exhausted
     """
-    raise NotImplementedError("retry_with_backoff not implemented.")
+    for i in range(retries + 1):
+        try:
+            res = operation()
+            return res
+        except Exception as e:
+            if i == retries:
+                raise e
+            time.sleep(base_delay * 2**i)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     attempt = 0
 
     def flaky():
@@ -37,4 +45,6 @@ if __name__ == '__main__':
             raise ConnectionError("Service unavailable")
         return "ok"
 
-    print(retry_with_backoff(flaky, retries=3, base_delay=1.0))  # ok  (called 3 times, slept 1s then 2s)
+    print(
+        retry_with_backoff(flaky, retries=3, base_delay=1.0)
+    )  # ok  (called 3 times, slept 1s then 2s)

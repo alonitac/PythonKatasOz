@@ -19,9 +19,36 @@ def count_extensions(filenames):
     Returns:
         dict mapping each extension to the number of files that have it
     """
-    raise NotImplementedError("count_extensions not implemented.")
+    res = dict()
+    for file in filenames:
+        parts = file.split(".")
+        if len(parts) > 1 and parts[0] != "":
+            ext = parts[len(parts) - 1].lower()
+            if ext in res.keys():
+                res[ext] = res[ext] + 1
+            else:
+                res[ext] = 1
+        else:
+            if len(parts) > 2:
+                ext = parts[len(parts) - 1].lower()
+                if ext in res.keys():
+                    res[ext] = res[ext] + 1
+                else:
+                    res[ext] = 1
+            elif "" in res.keys():
+                res[""] = res[""] + 1
+            else:
+                res[""] = 1
+    return res
 
 
-if __name__ == '__main__':
-    files = ["notes.txt", "photo.JPG", "photo2.jpg", "archive.tar.gz", "Makefile", ".bashrc"]
+if __name__ == "__main__":
+    files = [
+        "notes.txt",
+        "photo.JPG",
+        "photo2.jpg",
+        "archive.tar.gz",
+        "Makefile",
+        ".bashrc",
+    ]
     print(count_extensions(files))  # {'txt': 1, 'jpg': 2, 'gz': 1, '': 2}
