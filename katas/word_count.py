@@ -14,7 +14,18 @@ def word_count(sentence):
     Returns:
         the number of words. An empty or whitespace-only sentence returns 0.
     """
-    raise NotImplementedError("word_count not implemented.")
+    if sentence.isspace() == True:
+        return 0
+    
+    count = 0 
+    i = 0
+    while i < len(sentence):
+        if not sentence[i].isspace() and (i == len(sentence) - 1 or sentence[i + 1].isspace()):
+            count += 1
+        i += 1
+
+    return count
+            
 
 
 if __name__ == '__main__':
