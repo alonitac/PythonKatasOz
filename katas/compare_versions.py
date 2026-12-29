@@ -16,10 +16,25 @@ def compare_versions(a, b):
     Returns:
         -1 if a is older than b, 1 if a is newer than b, 0 if they are the same version
     """
-    raise NotImplementedError("compare_versions not implemented.")
+    a = a.split('.')
+    b = b.split('.')
+
+    shorter = a if min(len(a), len(b)) == len(a) else b
+
+    for i in range(min(len(a), len(b)), max(len(a), len(b))):
+        shorter.append(0)
+
+    for i in range(len(a)):
+        if int(a[i]) > int(b[i]):
+            return 1
+        if int(a[i]) < int(b[i]):
+            return -1
+
+    return 0
 
 
 if __name__ == '__main__':
     print(compare_versions("1.2.0", "1.10.0"))   # -1
     print(compare_versions("2.0", "2.0.0"))      # 0
     print(compare_versions("0.9.1", "0.9"))      # 1
+    print(compare_versions("0.9", "0.9.1"))
